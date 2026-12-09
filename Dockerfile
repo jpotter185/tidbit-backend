@@ -5,7 +5,7 @@ RUN go mod download
 COPY . .
 RUN CGO_ENABLED=0 GOOS=linux go build -o /bin/tidbit-backend ./cmd/server
 
-FROM alpine:3.24
+FROM alpine:3.25
 RUN adduser -D -H appuser && mkdir /data && chown appuser /data
 USER appuser
 COPY --from=builder /bin/tidbit-backend /bin/tidbit-backend
