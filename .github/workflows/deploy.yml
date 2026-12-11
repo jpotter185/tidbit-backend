@@ -7,6 +7,8 @@ on:
 
 jobs:
   deploy:
+    # Claude's auto-fix bot (claude-fix.yml) may only open PRs. If it ever pushed to main directly, don't deploy it.
+    if: github.actor != 'claude[bot]'
     runs-on: ubuntu-latest
     steps:
       - name: Install cloudflared
