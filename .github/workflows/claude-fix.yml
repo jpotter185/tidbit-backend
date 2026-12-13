@@ -79,8 +79,8 @@ jobs:
           CLAUDE_BRANCH: ${{ env.BRANCH }}
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
-          # Tool allowlist: no general shell, no curl, push only to this run's branch.
-          claude_args: --max-turns 80 --allowedTools "Read,Edit,MultiEdit,Write,Glob,Grep,LS,Skill,TodoWrite,Bash(go test:*),Bash(go vet:*),Bash(go build:*),Bash(gofmt:*),Bash(./.github/scripts/verify-app.sh:*),Bash(git status:*),Bash(git diff:*),Bash(git log:*),Bash(git show:*),Bash(git add:*),Bash(git commit:*),Bash(git push -u origin ${{ env.BRANCH }}),Bash(git push -q -u origin ${{ env.BRANCH }}),Bash(git push origin ${{ env.BRANCH }}),Bash(git push -q origin ${{ env.BRANCH }}),Bash(gh issue view ${{ github.event.issue.number }}:*),Bash(gh issue comment ${{ github.event.issue.number }}:*),Bash(gh pr create:*),Bash(mkdir -p .claude-tmp),Bash(tail:*),Bash(head:*),Bash(grep:*),Bash(wc:*),Bash(ls:*)"
+          # Opus 5.5 (otherwise it's the token account's default, Sonnet). Tool allowlist: no general shell, no curl, push only to this run's branch.
+          claude_args: --max-turns 80 --model claude-opus-5-5 --allowedTools "Read,Edit,MultiEdit,Write,Glob,Grep,LS,Skill,TodoWrite,Bash(go test:*),Bash(go vet:*),Bash(go build:*),Bash(gofmt:*),Bash(./.github/scripts/verify-app.sh:*),Bash(git status:*),Bash(git diff:*),Bash(git log:*),Bash(git show:*),Bash(git add:*),Bash(git commit:*),Bash(git push -u origin ${{ env.BRANCH }}),Bash(git push -q -u origin ${{ env.BRANCH }}),Bash(git push origin ${{ env.BRANCH }}),Bash(git push -q origin ${{ env.BRANCH }}),Bash(gh issue view ${{ github.event.issue.number }}:*),Bash(gh issue comment ${{ github.event.issue.number }}:*),Bash(gh pr create:*),Bash(mkdir -p .claude-tmp),Bash(tail:*),Bash(head:*),Bash(grep:*),Bash(wc:*),Bash(ls:*)"
           prompt: |
             You are fixing GitHub issue #${{ github.event.issue.number }} in ${{ github.repository }}, filed from the
             jack-server's production logs or scans. You are already on branch ${{ env.BRANCH }}.
