@@ -8,6 +8,12 @@ Go/Gin API for the Matrix Portal S3 LED weather display. It proxies Open-Meteo a
 - Vet: `go vet ./...`
 - `docker compose up --build -d` expects the external `app-network` and `API_KEY` in the environment.
 
+## Before calling it done
+- Run `bash scripts/check.sh` before calling work done, and show the command and its output rather than only saying it passed. It runs every check that has to pass before a PR and ends with a list of what failed. CI runs it on every PR.
+- To check a change end to end, run the API with `.github/scripts/verify-app.sh start`, call it with `verify-app.sh get '/api/v1/weather?lat=40.7&lon=-74.0'` (it adds a throwaway key), then `verify-app.sh stop`.
+- Before opening a PR, have a fresh subagent review the diff against `REVIEW.md` (for example with `/code-review`). Fix the findings that hold up, list the rest in the PR with the reason, and stop after one round.
+- Cloud sessions also run the script through a Stop hook (`.claude/hooks/on-stop.sh`), and deny rules keep the script, hooks and settings from being edited. Project threads don't load `.claude/settings.json`, so run the script yourself there.
+
 ## Gotchas
 - The weather response has the same shape whether or not a sensor reading replaced `current_temperature` and `humidity`. Keep it that way.
 - `parseResponse` finds the current hour by slicing the ISO time string (`raw.Current.Time[11:13]`) and assumes the hourly and daily arrays line up with `forecast_days=1`. Changing the Open-Meteo query params can break that.
