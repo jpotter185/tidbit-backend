@@ -62,6 +62,16 @@
             "command": "sh -c 'if ! command -v entire >/dev/null 2>&1; then exit 0; fi; exec entire hooks claude-code stop'"
           }
         ]
+      },
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/on-stop.sh\"",
+            "timeout": 600
+          }
+        ]
       }
     ],
     "UserPromptSubmit": [
@@ -78,6 +88,9 @@
   },
   "permissions": {
     "deny": [
+      "Edit(/.claude/hooks/**)",
+      "Edit(/.claude/settings*.json)",
+      "Edit(/scripts/check.sh)",
       "Read(./.entire/metadata/**)"
     ]
   }
